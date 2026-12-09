@@ -1,3 +1,4 @@
+
 package service;
 
 import java.sql.Connection;
@@ -21,10 +22,12 @@ public class dbconnection {
 
             System.out.println("Database connected successfully");
 
-        } catch (SQLException e) {
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL Driver not found");
             e.printStackTrace();
 
-        } catch (ClassNotFoundException e) {
+        } catch (SQLException e) {
+            System.out.println("Database connection error");
             e.printStackTrace();
         }
 
@@ -33,9 +36,8 @@ public class dbconnection {
 
     public static void main(String[] args) {
 
-        dbconnection Dbconnection = new dbconnection();
+        dbconnection db = new dbconnection();
 
-        System.out.println(Dbconnection.Dbconnection());
+        System.out.println(db.Dbconnection());
     }
 }
-
